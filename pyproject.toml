@@ -1,0 +1,19 @@
+[project]
+name = "local-image-gen"
+version = "0.1.0"
+description = "Local MCP server for image generation (FLUX via diffusers). Run on a Windows GPU box, call from Claude Cowork on a Mac over Tailscale."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "diffusers>=0.32.0",
+    "transformers>=4.46.0",
+    "accelerate>=1.1.0",
+    "safetensors>=0.4.5",
+    "sentencepiece>=0.2.0",
+    "pillow>=11.0.0",
+    "pydantic-settings>=2.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_server"]
